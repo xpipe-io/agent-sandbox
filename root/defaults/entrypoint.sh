@@ -20,12 +20,15 @@ if [[ -n "$SSH_KEY" ]]; then
   chmod 600 "$HOME_DIR/.ssh/authorized_keys"
 fi
 
-# Hermes looks up its dependency environment in its data directory, which was installed with the image
+# Hermes looks up its dependency environment and runtime tools in its data directory, which were installed with the image.
+# Otherwise, the first command in a new home downloads about 1.5 GB into it, which takes very long on mounted directories
 mkdir -p "$HOME_DIR/.hermes"
-if [[ -d "$HOME_DIR/.hermes/installs" && ! -L "$HOME_DIR/.hermes/installs" ]]; then
-  rm -rf "$HOME_DIR/.hermes/installs"
-fi
-ln -sfn /opt/agents/.hermes/installs "$HOME_DIR/.hermes/installs"
+for dir in installs tools; do
+  if [[ -d "$HOME_DIR/.hermes/$dir" && ! -L "$HOME_DIR/.hermes/$dir" ]]; then
+    rm -rf "$HOME_DIR/.hermes/$dir"
+  fi
+  ln -sfn "/opt/agents/.hermes/$dir" "$HOME_DIR/.hermes/$dir"
+done
 chown -R ubuntu:ubuntu "$HOME_DIR"
 # Directories mounted from Windows are writable for everyone, which sshd refuses for key logins
 chmod 755 "$HOME_DIR"
