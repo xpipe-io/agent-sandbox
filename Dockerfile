@@ -4,6 +4,10 @@ FROM ubuntu:26.04
 # Public keys that are authorized for SSH access, one per line
 ENV SSH_KEY=""
 
+# Applications like Java otherwise encode their output as ASCII. This applies to docker exec sessions,
+# SSH sessions get it from /etc/default/locale
+ENV LANG=C.UTF-8
+
 EXPOSE 22
 
 RUN apt-get update && \

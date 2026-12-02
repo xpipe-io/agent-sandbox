@@ -28,8 +28,14 @@ for dir in installs tools; do
     rm -rf "$HOME_DIR/.hermes/$dir"
   fi
   ln -sfn "/opt/agents/.hermes/$dir" "$HOME_DIR/.hermes/$dir"
+  chown -h ubuntu:ubuntu "$HOME_DIR/.hermes/$dir"
 done
-chown -R ubuntu:ubuntu "$HOME_DIR"
+# Only the paths created above as root are chowned. A recursive chown walks the entire home on every start,
+# which takes very long on mounted directories, while files created by the agents are already owned by ubuntu
+chown ubuntu:ubuntu "$HOME_DIR" "$HOME_DIR/.hermes"
+if [[ -d "$HOME_DIR/.ssh" ]]; then
+  chown -R ubuntu:ubuntu "$HOME_DIR/.ssh"
+fi
 # Directories mounted from Windows are writable for everyone, which sshd refuses for key logins
 chmod 755 "$HOME_DIR"
 
