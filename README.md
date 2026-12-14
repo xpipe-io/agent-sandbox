@@ -4,7 +4,7 @@ The agent sandbox is a headless container that has all AI agent CLIs supported b
 
 ## Running
 
-The image is published for amd64 and arm64 as `ghcr.io/xpipe-io/xpipe-agent-sandbox:latest`. You can also build it locally. Copy `compose/.env.default` to `compose/.env`, set `SSH_KEY`, and run
+The image is published for amd64 and arm64 as `ghcr.io/xpipe-io/agent-sandbox:latest`. You can also build it locally. Copy `compose/.env.default` to `compose/.env`, set `SSH_KEY`, and run
 
 ```bash
 docker compose --env-file ./compose/.env -f ./compose/core.yaml up --build
@@ -37,5 +37,5 @@ Note that the container still has full network access, as the agents need to rea
 You can test whether all agents install correctly by building the image with
 
 ```bash
-docker build -t xpipe-agent-sandbox-test .
+docker build -t agent-sandbox-test .
 ```

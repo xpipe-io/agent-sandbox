@@ -1,14 +1,14 @@
-name: xpipe-agent-sandbox
+name: agent-sandbox
 services:
-  xpipe-agent-sandbox:
+  agent-sandbox:
     build:
       context: ./../
-    hostname: xpipe-agent-sandbox
+    hostname: agent-sandbox
     environment:
       - SSH_KEY=${SSH_KEY}
     volumes:
       # A bind mount if a directory is set, otherwise a docker volume
-      - ${DATA_DIR:-xpipe-agent-sandbox-data}:/home/ubuntu
+      - ${DATA_DIR:-agent-sandbox-data}:/home/ubuntu
     ports:
       # Port 22 of the host is usually taken by its own SSH server
       - 127.0.0.1:2222:22
@@ -24,4 +24,4 @@ services:
     pids_limit: 2048
     restart: unless-stopped
 volumes:
-  xpipe-agent-sandbox-data:
+  agent-sandbox-data:
