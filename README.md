@@ -4,7 +4,7 @@ The agent sandbox is a headless container that has all AI agent CLIs supported b
 
 ## Running
 
-This image is not published and has to be built locally. Copy `compose/.env.default` to `compose/.env`, set `SSH_KEY`, and run
+The image is published for amd64 and arm64 as `ghcr.io/xpipe-io/xpipe-agent-sandbox:latest`. You can also build it locally. Copy `compose/.env.default` to `compose/.env`, set `SSH_KEY`, and run
 
 ```bash
 docker compose --env-file ./compose/.env -f ./compose/core.yaml up --build
@@ -28,7 +28,7 @@ Note that the container still has full network access, as the agents need to rea
 
 ## Usage in XPipe
 
-1. Add an SSH connection to `127.0.0.1` on port `2222` with the user `ubuntu` and the private key for your `SSH_KEY`
+1. Add an SSH connection to `<host ip>` on port `2222` with the user `ubuntu` and the private key for your `SSH_KEY`
 2. Select this connection as the agent environment in the XPipe agent settings
 3. Log in to the agent CLIs once in a terminal of that connection
 
